@@ -16,7 +16,7 @@ jQuery(document).ready(function($) {
   }, 1500);
   
   // Highlight row when the abundance is focussed
-  $(document).on('focusin', '.count-input:not(.non-count-input)', function() {
+  $(document).on('focusin', '.count-input', function() {
     // Exclude Hungary whose grid is more complex
     if ($('.non-count-input').length === 0) {
       if (!initialRowColour) {
@@ -25,7 +25,7 @@ jQuery(document).ready(function($) {
       $(this).closest('tr').css("background-color", "#FBF8E5");
     }
   });
-  $(document).on('focusout', '.count-input:not(.non-count-input)', function() {
+  $(document).on('focusout', '.count-input', function() {
     if ($('.non-count-input').length  === 0 && initialRowColour) {
       $(this).closest('tr').css("background-color", initialRowColour);
     }
