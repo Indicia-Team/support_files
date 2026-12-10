@@ -26,16 +26,19 @@
     }
   }
   
-  // Hide country/region drop-down unless butterflies list
+  // Hide country/region/presence drop-downs unless butterflies list
   function show_hide_country_region_drop_down() {
     if ($('#dynamic-taxon_list_filter').val() === '251' ||
         $('#dynamic-taxon_list_filter').val() === '') {
-      // Show country drop-down for butterflies
+      // Show country/presence drop-downs for butterflies
       $('#ctrl-wrap-dynamic-country_region_ttl_attr_id').show();
+      $('#ctrl-wrap-dynamic-species_presence_filter').show();
     } else {
 	  // Otherwise hide and set to no country restriction
       $('#ctrl-wrap-dynamic-country_region_ttl_attr_id').hide();
       $('#dynamic-country_region_ttl_attr_id').val('');
+      $('#ctrl-wrap-dynamic-species_presence_filter').hide();
+      $('#dynamic-species_presence_filter').val('');
     }
   }
 }) (jQuery);
